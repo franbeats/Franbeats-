@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Franbeats — Música, Programas & CloudBeat</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="icon" type="image/png" href="./FBICON.png" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./logo_cloudbeat.png" alt="Franbeats" class="brand-logo" />
+      <span> </span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Secciones principales">
+      <button class="tab-btn active" data-tab="home">Home</button>
+      <button class="tab-btn" data-tab="musica">Música</button>
+      <button class="tab-btn" data-tab="videos">Videos</button>
+      <button class="tab-btn" data-tab="programas">Programas</button>
+      <button class="tab-btn" data-tab="cloudbeat">CloudBeat</button>
+      <button class="tab-btn" data-tab="info">Info</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 1. HOME -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero-grid">
+        <img src="./franbeats-press.jpg" alt="Franbeats — Francisco Rojas / Francisco Efebes" class="bio-photo" />
+        <div class="bio-content">
+          <h1>Franbeats</h1>
+          <p>
+            Francisco Rojas, productor y DJ chileno radicado en Santiago conocido como
+            <strong>Franbeats</strong> y <strong>Francisco Efebes</strong>, construye una propuesta
+            electrónica orgánica, hipnótica y cargada de emoción. Formado desde la infancia en el
+            piano y la guitarra, trasladó esa sensibilidad melódica hacia paisajes sonoros donde
+            convergen el Organic House, el Progressive House y la electrónica de vanguardia.
+          </p>
+          <p>
+            Desde sus primeros lanzamientos en 2009, su música ha cruzado fronteras y ha recibido el
+            soporte directo de referentes de la escena electrónica internacional como
+            <strong>Miss Nine, Kintar, Santiago Garcia y Max Cooper</strong>, entre otros, además de
+            sonar en radios y pistas alrededor del mundo y figurar en compilaciones junto a nombres de
+            renombre como <strong>Moonbeam y Richard Durand</strong>. Su catálogo incluye
+            publicaciones en sellos como <strong>Black Hole Recordings, Outta Limits, 925 Music,
+            Bonzai Records, Mistique Music y Sudam Recordings</strong>.
+          </p>
+          <p>
+            Tanto en el estudio como en sus <strong>live sets híbridos</strong> combinando
+            sintetizadores analógicos, controladores MIDI personalizados y cabina digital,
+            Franbeats entiende la música como un puente que conecta frecuencias y personas en una
+            misma dimensión sonora.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MÚSICA -->
+    <section id="tab-musica" class="tab-panel" aria-label="Discografía Franbeats">
+      <div class="discography-header">
+        <span class="discography-kicker">FRANBEATS &amp; FRANCISCO EFEBÉS · CATALOG</span>
+        <h2>Discografía</h2>
+        <p>
+          Escucha lanzamientos y tracks como <strong>Nous Voyageons</strong>, ordenados del más
+          reciente al más antiguo.
+        </p>
+      </div>
+
+      <div class="discography-block">
+        <h3 class="discography-section-title">Original Mix &amp; Releases</h3>
+        <div id="originals-grid" class="releases-grid"></div>
+      </div>
+
+      <div class="discography-block">
+        <h3 class="discography-section-title">Remixes</h3>
+        <div id="remixes-grid" class="releases-grid"></div>
+      </div>
+
+      <div id="discografia-player">
+        <!-- Aquí puedes insertar el iframe embed de Spotify o tu reproductor de tracks -->
+      </div>
+    </section>
+
+    <!-- 3. VIDEOS -->
+    <section id="tab-videos" class="tab-panel">
+      <h2>Videos</h2>
+      <div id="videos-list" class="media-grid"></div>
+    </section>
+
+    <!-- 4. PROGRAMAS -->
+    <section id="tab-programas" class="tab-panel">
+      <div class="software-showcase" id="software-showcase">
+        <button type="button" class="showcase-arrow prev" id="prog-prev" aria-label="Programa anterior">&#10094;</button>
+
+        <div class="showcase-slide">
+          <div class="showcase-copy">
+            <span class="showcase-kicker" id="prog-kicker">FRANBEATS AUDIO TOOLS</span>
+            <h2 class="showcase-title" id="prog-title">AKAI FIRE FOR TRAKTOR</h2>
+            <p class="showcase-subtitle" id="prog-subtitle">
+              Programa puente exclusivo desarrollado por Franbeats para controlar Native Instruments Traktor Pro con el controlador Akai Fire: mapeo MIDI bidireccional, feedback LED en pads y control directo de decks y FX.
+            </p>
+            <div class="showcase-actions">
+              <a
+                href="https://github.com/franbeats"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="showcase-cta"
+                id="prog-cta"
+              >
+                DESCARGAR EN GITHUB
+              </a>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <img
+              src="./akai-fire-traktor.png"
+              alt="Akai Fire Bridge para Traktor Pro"
+              id="prog-image"
+              onerror="this.style.display='none'; document.getElementById('prog-fallback-mock').style.display='flex';"
+            />
+            <!-- Mockup visual estilo hardware/pad si aún no subes tu captura ./akai-fire-traktor.png -->
+            <div class="hardware-mock" id="prog-fallback-mock" style="display: none;">
+              <div class="mock-header">
+                <span>AKAI FIRE // TRAKTOR BRIDGE</span>
+                <span class="mock-status">MIDI SYNC ACTIVE</span>
+              </div>
+              <div class="mock-grid">
+                <div class="mock-fader pink"></div>
+                <div class="mock-fader pink short"></div>
+                <div class="mock-fader pink mid"></div>
+                <div class="mock-fader green tall"></div>
+                <div class="mock-knobs">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="mock-fader cyan tall"></div>
+                <div class="mock-pads">
+                  <i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+              <div class="mock-footer">FRANBEATS CUSTOM MIDI ENGINE — GITHUB OPEN SOURCE</div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="showcase-arrow next" id="prog-next" aria-label="Siguiente programa">&#10095;</button>
+
+        <div class="showcase-dots" id="prog-dots">
+          <button type="button" class="dot active" data-index="0" aria-label="Akai Fire para Traktor"></button>
+          <button type="button" class="dot" data-index="1" aria-label="CloudBeat DJ Web"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CLOUDBEAT -->
+    <section id="tab-cloudbeat" class="tab-panel">
+      <h2>CloudBeat DJ</h2>
+
+      <div class="decks-grid">
+        <!-- DECK A -->
+        <div class="deck-box" id="deck-a">
+          <div class="deck-header">
+            <h3>Deck A</h3>
+            <span id="deck-a-title">Sin pista cargada</span>
+            <span id="deck-a-bpm">-- BPM</span>
+          </div>
+
+          <canvas id="canvas-deck-a" width="420" height="120"></canvas>
+
+          <div class="timeline" id="timeline-a">
+            <div class="progress-bar" id="progress-a"></div>
+          </div>
+
+          <div class="transport-controls">
+            <button id="play-a">Play / Pause</button>
+            <button id="cue-a">CUE</button>
+            <div id="jog-a" class="jog-wheel">JOG A</div>
+            <label>Pitch <input type="range" id="pitch-a" min="-0.2" max="0.2" step="0.001" value="0" /></label>
+            <span id="pitch-val-a">0.0%</span>
+          </div>
+
+          <div class="fx-rack">
+            <h4>FX Rack A</h4>
+            <label><input type="checkbox" id="fx-a-on" /> Activar FX</label>
+            <select id="fx-a-type">
+              <option value="filter">Filter (LP)</option>
+              <option value="delay">Echo / Delay</option>
+              <option value="drive">Drive / Saturación</option>
+            </select>
+            <label>Dry/Wet <input type="range" id="fx-a-mix" min="0" max="1" step="0.01" value="0.5" /></label>
+            <label>Param <input type="range" id="fx-a-param" min="0" max="1" step="0.01" value="0.4" /></label>
+          </div>
+        </div>
+
+        <!-- MIXER CENTRAL COMÚN -->
+        <aside class="mixer-box" id="central-mixer" aria-label="Mixer central">
+          <h3>Mixer</h3>
+
+          <div class="mixer-channels">
+            <div class="mixer-strip">
+              <h4>CH A</h4>
+              <div class="eq-knobs">
+                <label class="knob-control">
+                  <span>HI</span>
+                  <input type="range" class="eq-knob" id="hi-a" min="-12" max="12" step="0.5" value="0" />
+                </label>
+                <label class="knob-control">
+                  <span>MID</span>
+                  <input type="range" class="eq-knob" id="mid-a" min="-12" max="12" step="0.5" value="0" />
+                </label>
+                <label class="knob-control">
+                  <span>LOW</span>
+                  <input type="range" class="eq-knob" id="low-a" min="-12" max="12" step="0.5" value="0" />
+                </label>
+              </div>
+              <label class="fader-control">
+                <span>Vol</span>
+                <input type="range" class="channel-fader" id="vol-a" min="0" max="1" step="0.01" value="0.8" />
+              </label>
+            </div>
+
+            <div class="mixer-strip">
+              <h4>CH B</h4>
+              <div class="eq-knobs">
+                <label class="knob-control">
+                  <span>HI</span>
+                  <input type="range" class="eq-knob" id="hi-b" min="-12" max="12" step="0.5" value="0" />
+                </label>
+                <label class="knob-control">
+                  <span>MID</span>
+                  <input type="range" class="eq-knob" id="mid-b" min="-12" max="12" step="0.5" value="0" />
+                </label>
+                <label class="knob-control">
+                  <span>LOW</span>
+                  <input type="range" class="eq-knob" id="low-b" min="-12" max="12" step="0.5" value="0" />
+                </label>
+              </div>
+              <label class="fader-control">
+                <span>Vol</span>
+                <input type="range" class="channel-fader" id="vol-b" min="0" max="1" step="0.01" value="0.8" />
+              </label>
+            </div>
+          </div>
+
+          <div class="sync-box">
+            <button id="btn-sync">SYNC OFF</button>
+            <select id="sync-master">
+              <option value="A">Master: Deck A</option>
+              <option value="B">Master: Deck B</option>
+            </select>
+            <div class="nudge-group">
+              <button id="btn-nudge-a-minus">A -</button>
+              <button id="btn-nudge-a-plus">A +</button>
+              <button id="btn-nudge-b-minus">B -</button>
+              <button id="btn-nudge-b-plus">B +</button>
+            </div>
+          </div>
+
+          <div class="crossfader-box">
+            <label>Crossfader
+              <input type="range" id="crossfader" min="-1" max="1" step="0.01" value="0" />
+            </label>
+            <label>Master
+              <input type="range" id="master-vol" min="0" max="1" step="0.01" value="0.9" />
+            </label>
+          </div>
+        </aside>
+
+        <!-- DECK B -->
+        <div class="deck-box" id="deck-b">
+          <div class="deck-header">
+            <h3>Deck B</h3>
+            <span id="deck-b-title">Sin pista cargada</span>
+            <span id="deck-b-bpm">-- BPM</span>
+          </div>
+
+          <canvas id="canvas-deck-b" width="420" height="120"></canvas>
+
+          <div class="timeline" id="timeline-b">
+            <div class="progress-bar" id="progress-b"></div>
+          </div>
+
+          <div class="transport-controls">
+            <button id="play-b">Play / Pause</button>
+            <button id="cue-b">CUE</button>
+            <div id="jog-b" class="jog-wheel">JOG B</div>
+            <label>Pitch <input type="range" id="pitch-b" min="-0.2" max="0.2" step="0.001" value="0" /></label>
+            <span id="pitch-val-b">0.0%</span>
+          </div>
+
+          <div class="fx-rack">
+            <h4>FX Rack B</h4>
+            <label><input type="checkbox" id="fx-b-on" /> Activar FX</label>
+            <select id="fx-b-type">
+              <option value="filter">Filter (LP)</option>
+              <option value="delay">Echo / Delay</option>
+              <option value="drive">Drive / Saturación</option>
+            </select>
+            <label>Dry/Wet <input type="range" id="fx-b-mix" min="0" max="1" step="0.01" value="0.5" /></label>
+            <label>Param <input type="range" id="fx-b-param" min="0" max="1" step="0.01" value="0.4" /></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="library-grid">
+        <div class="library-box">
+          <h3>Catálogo Franbeats</h3>
+          <ul id="catalog-list"></ul>
+        </div>
+
+        <div class="library-box" id="playlists-panel">
+          <h3>Mis Playlists (Local)</h3>
+          <div class="playlist-create">
+            <input type="text" id="new-playlist-name" placeholder="Nombre de playlist..." />
+            <button id="btn-create-playlist">Crear</button>
+          </div>
+          <div id="playlists-container"></div>
+        </div>
+      </div>
+
+      <!-- PANEL ADMIN DISCRETO PARA SUBIDA DE PISTAS -->
+      <details class="admin-panel" id="admin-upload-panel">
+        <summary>Admin Franbeats — Subir nueva pista al catálogo</summary>
+        <form id="form-upload-track" class="admin-form">
+          <input type="password" id="admin-key" placeholder="Clave Admin (ADMIN_UPLOAD_KEY)" required />
+          <input type="text" id="track-titulo" placeholder="Título (ej. Nous Voyageons)" required />
+          <input type="text" id="track-artista" value="Franbeats" placeholder="Artista" required />
+          <input type="number" id="track-bpm" value="128" min="60" max="220" placeholder="BPM" required />
+          <select id="track-genero">
+            <option value="">Género (opcional)</option>
+          </select>
+          <input type="file" id="track-audio" accept="audio/*" required />
+          <button type="submit" id="btn-upload-track">Subir a Cloudinary & Catálogo</button>
+        </form>
+      </details>
+    </section>
+
+    <!-- 6. INFO -->
+    <section id="tab-info" class="tab-panel">
+      <div class="info-card">
+        <h2>Info &amp; Contacto</h2>
+        <p class="info-lead">
+          Plataformas, sets, contacto y novedades de Franbeats desde Santiago de Chile. Escríbeme para booking, sellos, colaboraciones o consultas.
+        </p>
+
+        <form id="form-contacto" class="contact-form" novalidate>
+          <div class="form-row">
+            <label class="form-field">
+              <span>Nombre</span>
+              <input type="text" id="contacto-nombre" name="nombre" placeholder="Tu nombre" required />
+            </label>
+
+            <label class="form-field">
+              <span>Correo electrónico</span>
+              <input type="email" id="contacto-email" name="email" placeholder="tu@correo.com" required />
+            </label>
+          </div>
+
+          <label class="form-field">
+            <span>Asunto</span>
+            <input
+              type="text"
+              id="contacto-asunto"
+              name="asunto"
+              placeholder="Ej. Booking / Live Set, Sello, Colaboración"
+              required
+            />
+          </label>
+
+          <label class="form-field">
+            <span>Mensaje</span>
+            <textarea
+              id="contacto-mensaje"
+              name="mensaje"
+              rows="5"
+              placeholder="Escribe tu mensaje aquí..."
+              required
+            ></textarea>
+          </label>
+
+          <div class="contact-actions">
+            <button type="submit" id="btn-enviar-contacto" class="btn-listen">Enviar mensaje</button>
+            <span id="contacto-estado" class="contact-status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
+
